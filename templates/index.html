@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get your daily dose of motivation with our beautiful, modern quote generator. Simple, fast, and inspiring.">
+    <title>Daily Sparks - Motivational Quote Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1 class="logo"><i class="fa-solid fa-feather-pointed"></i> Daily Sparks</h1>
+            <p class="subtitle">Fuel your day with inspiration, one quote at a time.</p>
+        </header>
+
+        <section class="quote-card-container">
+            <div class="quote-card" id="quote-card">
+                <div class="quote-icon-wrapper">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                </div>
+                <div class="quote-content">
+                    <p class="quote-text" id="quote-text">"{{ quote.text }}"</p>
+                    <span class="quote-author" id="quote-author">— {{ quote.author }}</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="new-quote-btn">
+                <span class="btn-text">New Spark</span>
+                <span class="btn-icon"><i class="fa-solid fa-shuffle"></i></span>
+            </button>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>Created with <i class="fa-solid fa-heart footer-heart"></i> using Flask</p>
+    </footer>
+
+    <!-- Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
